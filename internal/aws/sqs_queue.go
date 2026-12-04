@@ -150,8 +150,8 @@ func (q *SQSQueue) Receive(ctx context.Context, maxMessages int, waitTime time.D
 		MaxNumberOfMessages:   int32(maxMessages),
 		WaitTimeSeconds:       waitSeconds,
 		VisibilityTimeout:     q.visibilityTimeout,
-		MessageAttributeNames: []string{"All"},
-		AttributeNames:        []types.QueueAttributeName{types.QueueAttributeNameApproximateReceiveCount},
+		MessageAttributeNames:       []string{"All"},
+		MessageSystemAttributeNames: []types.MessageSystemAttributeName{types.MessageSystemAttributeNameApproximateReceiveCount},
 	})
 	if err != nil {
 		return nil, fmt.Errorf("sqs ReceiveMessage: %w", err)
@@ -178,7 +178,7 @@ func (q *SQSQueue) Receive(ctx context.Context, maxMessages int, waitTime time.D
 		}
 
 		deliveryCount := 1
-		if raw, ok := m.Attributes[string(types.QueueAttributeNameApproximateReceiveCount)]; ok {
+		if raw, ok := m.Attributes[string(types.MessageSystemAttributeNameApproximateReceiveCount)]; ok {
 			if n, err := strconv.Atoi(raw); err == nil {
 				deliveryCount = n
 			}

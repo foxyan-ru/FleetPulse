@@ -115,7 +115,7 @@ type Store struct {
 // clickhouseConn is the subset of clickhouse-go's Conn we use; keeping it an
 // interface keeps the batching logic separately reviewable.
 type clickhouseConn interface {
-	PrepareBatch(ctx context.Context, query string) (driver.Batch, error)
+	PrepareBatch(ctx context.Context, query string, opts ...driver.PrepareBatchOption) (driver.Batch, error)
 	Query(ctx context.Context, query string, args ...any) (driver.Rows, error)
 	Ping(ctx context.Context) error
 	Close() error
